@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Maitruuuu">
+<title>Maitruuuu 🌸</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6F0; --card:#FFFFFF; --ink:#3A2E3F; --ink-soft:#7A6E80;
+  --coral:#FF8A6B; --coral-deep:#F26B4E; --mint:#4ECBAE; --mint-deep:#2FB397;
+  --sun:#FFC75F; --sun-deep:#F0A92F; --lav:#A78BD9; --lav-deep:#8C6FD0;
+  --sky:#7FC8F0; --pink:#FF9EC0;
+  --line:#F0E2DA; --shadow:0 10px 30px -12px rgba(120,70,60,.28);
+  --shadow-sm:0 4px 14px -6px rgba(120,70,60,.25);
+  --r:26px; --r-sm:18px;
+  --tab-h:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,-apple-system,sans-serif;
+  background:var(--cream); color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  overflow-x:hidden; line-height:1.45;
+}
+h1,h2,h3,.fred{font-family:'Fredoka',system-ui,sans-serif;font-weight:600;letter-spacing:.2px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px;border-radius:8px}
+
+/* ---------- App shell ---------- */
+.app{max-width:520px;margin:0 auto;min-height:100vh}
+.view{display:none;padding:18px 18px 30px}
+.view.active{display:block}
+.view.active>*{animation:cardIn .55s cubic-bezier(.2,.75,.3,1) both}
+.view.active>*:nth-child(2){animation-delay:.05s}
+.view.active>*:nth-child(3){animation-delay:.10s}
+.view.active>*:nth-child(4){animation-delay:.15s}
+.view.active>*:nth-child(5){animation-delay:.20s}
+.view.active>*:nth-child(6){animation-delay:.25s}
+.view.active>*:nth-child(7){animation-delay:.30s}
+.view.active>*:nth-child(8){animation-delay:.35s}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view,*{animation:none!important;transition:none!important}}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 16px}
+.topbar .hello{font-size:14px;color:var(--ink-soft);font-weight:700}
+.topbar h1{font-size:25px;margin:2px 0 0}
+.gear{width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-sm);font-size:20px;display:grid;place-items:center}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-t{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-soft);margin:0 0 12px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;border-radius:32px;padding:26px 24px 30px;color:#fff;overflow:hidden;
+  background:linear-gradient(140deg,var(--coral),var(--pink) 70%,var(--lav));box-shadow:var(--shadow);margin-bottom:16px}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35}
+.hero .b1{width:160px;height:160px;background:var(--sun);top:-50px;right:-40px}
+.hero .b2{width:120px;height:120px;background:var(--mint);bottom:-50px;left:-30px}
+.hero-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;z-index:1}
+.tri-pill{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;backdrop-filter:blur(4px)}
+.hero-fruit{font-size:84px;line-height:1;text-align:center;margin:6px 0 2px;position:relative;z-index:1;animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.hero-week{position:relative;z-index:1;text-align:center}
+.hero-week .wk{font-family:'Fredoka';font-size:42px;font-weight:700;line-height:1}
+.hero-week .sz{font-weight:800;opacity:.95;margin-top:2px}
+.hero-count{position:relative;z-index:1;display:flex;justify-content:center;gap:18px;margin-top:18px}
+.hero-count .stat{text-align:center}
+.hero-count .num{font-family:'Fredoka';font-size:24px;font-weight:700}
+.hero-count .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;opacity:.85}
+.progress{position:relative;z-index:1;height:9px;border-radius:99px;background:rgba(255,255,255,.3);margin-top:18px;overflow:hidden}
+.progress span{display:block;height:100%;border-radius:99px;background:#fff;transition:width .6s ease}
+
+/* ---------- Quick actions ---------- */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.qbtn{background:var(--card);border-radius:var(--r-sm);padding:14px 8px;box-shadow:var(--shadow-sm);text-align:center;font-weight:800;font-size:12.5px;color:var(--ink);transition:transform .15s}
+.qbtn:active{transform:scale(.95)}
+.qbtn .ic{font-size:24px;display:block;margin-bottom:5px}
+
+/* ---------- Mini stat row ---------- */
+.minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.mini{background:var(--card);border-radius:var(--r-sm);padding:14px;box-shadow:var(--shadow-sm);text-align:center}
+.mini .v{font-family:'Fredoka';font-size:20px;font-weight:600}
+.mini .k{font-size:11px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* ---------- Week browser ---------- */
+.wkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.wkbar button{width:48px;height:48px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-sm);font-size:22px;font-weight:700;color:var(--coral-deep);display:grid;place-items:center}
+.wkbar button:active{transform:scale(.92)}
+.wkbar .wknow{text-align:center}
+.wkbar .wknow .big{font-family:'Fredoka';font-size:26px;font-weight:700}
+.wkbar .wknow .sub{font-size:12px;font-weight:800;color:var(--ink-soft)}
+.bigfruit{text-align:center;font-size:120px;line-height:1;margin:6px 0}
+.sizeword{text-align:center;font-family:'Fredoka';font-size:24px;font-weight:600;color:var(--coral-deep)}
+.measrow{display:flex;gap:12px;margin:18px 0}
+.meas{flex:1;background:var(--cream);border-radius:var(--r-sm);padding:14px;text-align:center}
+.meas .v{font-family:'Fredoka';font-size:21px;font-weight:600}
+.meas .k{font-size:11px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px}
+.dev{background:linear-gradient(135deg,#FFF1E8,#FCEFFB);border-radius:var(--r-sm);padding:16px;font-weight:600;font-size:15.5px}
+
+/* ---------- Kick counter ---------- */
+.kick-wrap{text-align:center}
+.kickbtn{width:200px;height:200px;border-radius:50%;margin:8px auto;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%,var(--mint),var(--mint-deep));box-shadow:0 16px 40px -12px rgba(47,179,151,.6);transition:transform .12s}
+.kickbtn:active{transform:scale(.94)}
+.kickbtn .n{font-family:'Fredoka';font-size:64px;font-weight:700;line-height:1}
+.kickbtn .t{font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;opacity:.92}
+.kick-meta{display:flex;justify-content:center;gap:24px;margin:10px 0 4px;font-weight:800;color:var(--ink-soft)}
+.kick-meta b{color:var(--ink);font-family:'Fredoka'}
+.row-btns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:14px;border-radius:var(--r-sm);font-weight:800;font-size:15px;text-align:center;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-ghost{background:var(--cream);color:var(--ink-soft)}
+.btn-mint{background:var(--mint);color:#fff}
+.note{background:#FFF8E8;border:1px dashed var(--sun-deep);color:#8a6a1e;border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:600;margin-top:14px}
+
+/* ---------- Forms ---------- */
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:800;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--cream);color:var(--ink);font-weight:600}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--coral)}
+.field textarea{resize:vertical;min-height:70px}
+
+/* ---------- Mood picker ---------- */
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.moodopt{flex:1 0 28%;background:var(--cream);border-radius:14px;padding:10px 4px;text-align:center;font-weight:800;font-size:12px;border:2px solid transparent;transition:transform .12s}
+.moodopt .e{font-size:26px;display:block}
+.moodopt:active{transform:scale(.94)}
+.moodopt.sel{border-color:var(--coral);background:#FFF1EB}
+
+/* ---------- Lists ---------- */
+.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .dot{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex-shrink:0;background:var(--cream)}
+.item .body{flex:1;min-width:0}
+.item .title{font-weight:800;font-size:15px}
+.item .meta{font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.item .x{width:30px;height:30px;border-radius:9px;background:var(--cream);color:var(--ink-soft);font-size:16px;flex-shrink:0;display:grid;place-items:center}
+.empty{text-align:center;color:var(--ink-soft);font-weight:700;padding:24px 10px;font-size:14px}
+.empty .e{font-size:34px;display:block;margin-bottom:8px}
+
+.check{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;font-size:15px;color:#fff;transition:.15s}
+.check.on{background:var(--mint);border-color:var(--mint)}
+.packed .title{text-decoration:line-through;color:var(--ink-soft)}
+.grouphd{font-family:'Fredoka';font-weight:600;font-size:15px;color:var(--coral-deep);margin:14px 0 2px}
+
+.heart{width:38px;height:38px;border-radius:50%;background:var(--cream);font-size:18px;display:grid;place-items:center;flex-shrink:0}
+.heart.fav{background:#FFE3EE}
+
+.seg{display:flex;background:var(--cream);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;padding:9px;border-radius:11px;font-weight:800;font-size:13px;color:var(--ink-soft)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+
+/* weight sparkline */
+.spark{width:100%;height:90px;margin-top:8px}
+.spark path{fill:none;stroke:var(--coral);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.spark circle{fill:var(--coral)}
+
+/* ---------- Setup / modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(58,46,63,.55);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.overlay.show{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:520px;border-radius:30px 30px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .35s ease both}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet h2{font-size:24px;margin:0 0 4px}
+.sheet .sub{color:var(--ink-soft);font-weight:700;margin-bottom:18px}
+.setup-hero{text-align:center;font-size:64px;margin-bottom:6px;animation:float 4.5s ease-in-out infinite}
+
+/* ---------- Bottom nav ---------- */
+.tabbar{position:fixed;bottom:0;left:0;right:0;height:calc(var(--tab-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);display:flex;z-index:30;max-width:520px;margin:0 auto}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink-soft);font-weight:800;font-size:11px}
+.tab .ic{font-size:23px;transition:transform .2s}
+.tab.on{color:var(--coral-deep)}
+.tab.on .ic{transform:translateY(-2px) scale(1.12)}
+
+.tiny{font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.5}
+.disclaim{background:#FFF1EB;border-radius:14px;padding:14px;font-size:12.5px;font-weight:600;color:#a05a44;line-height:1.55}
+a.call{display:block;text-align:center;background:var(--coral);color:#fff;padding:13px;border-radius:14px;font-weight:800;text-decoration:none;margin-top:10px}
+.warn-li{display:flex;gap:9px;padding:7px 0;font-weight:600;font-size:14px;align-items:flex-start}
+.warn-li .b{color:var(--coral-deep);font-weight:900}
+
+/* ---------- premium motion layer ---------- */
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.kickbtn{position:relative;overflow:hidden}
+.kripple{position:absolute;left:50%;top:50%;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.45);transform:translate(-50%,-50%) scale(0);animation:krip .6s ease-out forwards;pointer-events:none}
+@keyframes krip{to{transform:translate(-50%,-50%) scale(10);opacity:0}}
+.kickbtn .n.pop{animation:pop .26s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.welcome{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;
+  background:linear-gradient(150deg,var(--coral),var(--pink) 55%,var(--lav));opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.welcome.show{opacity:1;visibility:visible}
+.welcome-in{transform:translateY(14px);opacity:0;transition:.6s cubic-bezier(.2,.75,.3,1)}
+.welcome.show .welcome-in{transform:none;opacity:1;transition-delay:.12s}
+.w-emoji{font-size:84px;line-height:1;animation:float 4.5s ease-in-out infinite}
+.w-hi{font-family:'Fredoka';font-size:22px;font-weight:500;opacity:.95;margin-top:12px}
+.w-name{font-family:'Fredoka';font-size:34px;font-weight:700;line-height:1.1}
+.w-sub{font-weight:800;margin-top:12px;opacity:.92;font-size:14px}
+.hero-fruit-wrap{position:relative;z-index:1;will-change:transform;transition:transform .12s ease-out}
+.hero-fruit{cursor:pointer;-webkit-user-select:none;user-select:none}
+.hero-fruit.beating{animation:beat .86s ease-in-out infinite}
+@keyframes beat{0%,55%,100%{transform:scale(1)}10%{transform:scale(1.15)}22%{transform:scale(1)}32%{transform:scale(1.09)}}
+.hb-hint{position:relative;z-index:1;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;opacity:.78;margin-top:2px}
+.hb-hint.hidden{display:none}
+.hero-canvas{transition:transform .12s ease-out}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="v-home">
+    <div class="topbar">
+      <div>
+        <div class="hello" id="greet">Hello 👋</div>
+        <h1 id="homeTitle">Maitruuuu</h1>
+      </div>
+      <button class="gear" onclick="go('more')" aria-label="Settings">⚙️</button>
+    </div>
+
+    <div class="hero">
+      <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      <div class="hero-top">
+        <span class="tri-pill" id="triPill">Trimester</span>
+        <span class="tri-pill" id="datePill">Due —</span>
+      </div>
+      <div class="hero-fruit-wrap" id="heroFruitWrap">
+        <div class="hero-fruit" id="heroFruit" onclick="toggleHeartbeat()" role="button" aria-label="Tap to hear a heartbeat">🌱</div>
+      </div>
+      <div class="hb-hint" id="hbHint">tap baby to feel the heartbeat 💓</div>
+      <div class="hero-week">
+        <div class="wk" id="heroWk">Week —</div>
+        <div class="sz" id="heroSz">getting started</div>
+      </div>
+      <div class="hero-count">
+        <div class="stat"><div class="num" id="cDays">—</div><div class="lbl">days to go</div></div>
+        <div class="stat"><div class="num" id="cWeeks">—</div><div class="lbl">weeks done</div></div>
+        <div class="stat"><div class="num" id="cPct">—</div><div class="lbl">complete</div></div>
+      </div>
+      <div class="progress"><span id="heroBar" style="width:0%"></span></div>
+    </div>
+
+    <div class="quick">
+      <button class="qbtn" onclick="go('health');healthTab('kick')"><span class="ic">👣</span>Count kicks</button>
+      <button class="qbtn" onclick="go('health');healthTab('mood')"><span class="ic">💗</span>Log mood</button>
+      <button class="qbtn" onclick="go('health');healthTab('weight')"><span class="ic">⚖️</span>Add weight</button>
+    </div>
+
+    <div class="card">
+      <div class="card-t">This week, baby is…</div>
+      <div id="homeDev" class="dev">—</div>
+    </div>
+
+    <div class="card" id="nextApptCard" style="display:none">
+      <div class="card-t">Next appointment</div>
+      <div id="nextAppt"></div>
+    </div>
+
+    <div class="minis">
+      <div class="mini"><div class="v" id="mWeight">—</div><div class="k">Latest weight</div></div>
+      <div class="mini"><div class="v" id="mMood">—</div><div class="k">Last mood</div></div>
+      <div class="mini"><div class="v" id="mKick">—</div><div class="k">Last kicks</div></div>
+    </div>
+  </section>
+
+  <!-- ============ BABY ============ -->
+  <section class="view" id="v-baby">
+    <div class="topbar"><div><div class="hello">Watch them grow</div><h1>Baby</h1></div></div>
+    <div class="card">
+      <div class="wkbar">
+        <button onclick="stepWeek(-1)" aria-label="Previous week">‹</button>
+        <div class="wknow"><div class="big" id="bWk">Week —</div><div class="sub" id="bSub"></div></div>
+        <button onclick="stepWeek(1)" aria-label="Next week">›</button>
+      </div>
+      <div class="bigfruit" id="bFruit">🌱</div>
+      <div class="sizeword" id="bSize">—</div>
+      <div class="measrow">
+        <div class="meas"><div class="v" id="bLen">—</div><div class="k">length</div></div>
+        <div class="meas"><div class="v" id="bWt">—</div><div class="k">weight</div></div>
+      </div>
+      <div class="dev" id="bDev">—</div>
+      <div class="row-btns"><button class="btn btn-ghost" id="bToday" onclick="resetBabyToCurrent()">Back to this week ↺</button></div>
+    </div>
+    <p class="tiny" style="text-align:center">Sizes and milestones are friendly averages — every little one grows at their own pace 💛</p>
+  </section>
+
+  <!-- ============ HEALTH ============ -->
+  <section class="view" id="v-health">
+    <div class="topbar"><div><div class="hello">How are you both?</div><h1>Health</h1></div></div>
+    <div class="seg">
+      <button id="seg-kick" class="on" onclick="healthTab('kick')">👣 Kicks</button>
+      <button id="seg-weight" onclick="healthTab('weight')">⚖️ Weight</button>
+      <button id="seg-mood" onclick="healthTab('mood')">💗 Mood</button>
+    </div>
+
+    <!-- kicks -->
+    <div id="ht-kick">
+      <div class="card kick-wrap">
+        <button class="kickbtn" id="kickBtn" onclick="tapKick()">
+          <span class="n" id="kickN">0</span><span class="t">tap for a kick</span>
+        </button>
+        <div class="kick-meta"><span><b id="kickTimer">0:00</b> elapsed</span><span><b id="kickGoal">0</b>/10 kicks</span></div>
+        <div class="row-btns">
+          <button class="btn btn-ghost" onclick="resetKick()">Reset</button>
+          <button class="btn btn-mint" onclick="saveKick()">Save session</button>
+        </div>
+        <div class="note">💡 From around week 28, counting movements daily is a lovely way to check in. If baby's movements change, slow down, or feel weaker than usual, call your midwife or doctor straight away — don't wait.</div>
+      </div>
+      <div class="card"><div class="card-t">Recent sessions</div><div id="kickList"></div></div>
+    </div>
+
+    <!-- weight -->
+    <div id="ht-weight" style="display:none">
+      <div class="card">
+        <div class="card-t">Add a weight entry</div>
+        <div class="field"><label>Date</label><input type="date" id="wDate"></div>
+        <div class="field"><label>Weight (kg)</label><input type="number" step="0.1" inputmode="decimal" id="wKg" placeholder="e.g. 64.5"></div>
+        <button class="btn btn-primary" onclick="addWeight()">Save weight</button>
+      </div>
+      <div class="card">
+        <div class="card-t">Your journey</div>
+        <svg class="spark" id="wSpark" viewBox="0 0 300 90" preserveAspectRatio="none" style="display:none"></svg>
+        <div id="wList"></div>
+      </div>
+    </div>
+
+    <!-- mood -->
+    <div id="ht-mood" style="display:none">
+      <div class="card">
+        <div class="card-t">How are you feeling today?</div>
+        <div class="moods" id="moodPicker"></div>
+        <div class="field" style="margin-top:8px"><label>A note (optional)</label><textarea id="moodNote" placeholder="What's on your mind…"></textarea></div>
+        <button class="btn btn-primary" onclick="addMood()">Save mood</button>
+      </div>
+      <div class="card"><div class="card-t">Mood diary</div><div id="moodList"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="view" id="v-plan">
+    <div class="topbar"><div><div class="hello">Getting ready</div><h1>Plan</h1></div></div>
+    <div class="seg">
+      <button id="seg-appt" class="on" onclick="planTab('appt')">📅 Appts</button>
+      <button id="seg-names" onclick="planTab('names')">🍼 Names</button>
+      <button id="seg-bag" onclick="planTab('bag')">🎒 Bag</button>
+    </div>
+
+    <!-- appointments -->
+    <div id="pt-appt">
+      <div class="card">
+        <div class="card-t">New appointment</div>
+        <div class="field"><label>What for?</label><input id="aTitle" placeholder="e.g. 20-week scan"></div>
+        <div class="field"><label>Date</label><input type="date" id="aDate"></div>
+        <div class="field"><label>Time</label><input type="time" id="aTime"></div>
+        <div class="field"><label>Notes / questions to ask</label><textarea id="aNotes" placeholder="Things to remember or ask…"></textarea></div>
+        <button class="btn btn-primary" onclick="addAppt()">Add appointment</button>
+      </div>
+      <div class="card"><div class="card-t">Upcoming</div><div id="apptList"></div></div>
+    </div>
+
+    <!-- names -->
+    <div id="pt-names" style="display:none">
+      <div class="card">
+        <div class="card-t">Add a name idea</div>
+        <div class="field"><label>Name</label><input id="nName" placeholder="e.g. Aarav"></div>
+        <div class="field"><label>For</label>
+          <select id="nGender"><option value="girl">👧 Girl</option><option value="boy">👦 Boy</option><option value="any">✨ Either</option></select>
+        </div>
+        <div class="field"><label>Meaning / note (optional)</label><input id="nNote" placeholder="Why you love it…"></div>
+        <button class="btn btn-primary" onclick="addName()">Add to list</button>
+      </div>
+      <div class="card"><div class="card-t">Name ideas — tap ❤️ for favourites</div><div id="nameList"></div></div>
+    </div>
+
+    <!-- bag -->
+    <div id="pt-bag" style="display:none">
+      <div class="card">
+        <div class="card-t">Hospital bag checklist</div>
+        <div id="bagList"></div>
+        <div class="field" style="margin-top:14px"><label>Add your own item</label>
+          <div style="display:flex;gap:8px"><input id="bagItem" placeholder="e.g. phone charger"><button class="btn btn-primary" style="flex:0 0 auto;padding:13px 18px" onclick="addBag()">Add</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARE ============ -->
+  <section class="view" id="v-care">
+    <div class="topbar"><div><div class="hello">Nourish &amp; know</div><h1>Care</h1></div>
+      <button class="gear" onclick="go('more')" aria-label="Settings">⚙️</button></div>
+    <div class="seg">
+      <button id="seg-eat" class="on" onclick="careTab('eat')">🍽️ Eat</button>
+      <button id="seg-facts" onclick="careTab('facts')">💡 Facts</button>
+    </div>
+
+    <!-- EAT -->
+    <div id="ct-eat">
+      <div class="card" style="background:linear-gradient(135deg,#FFF1E8,#EAF7F3)">
+        <div class="card-t">Today's idea</div>
+        <div style="font-weight:700;font-size:16px;display:flex;gap:12px;align-items:flex-start">
+          <span id="eatEmoji" style="font-size:36px;line-height:1">🥣</span><span id="eatText"></span>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:14px" onclick="shuffleEat()">🔄 Another idea</button>
+      </div>
+      <div class="card"><div class="card-t">Power foods for you &amp; baby</div><div id="powerList"></div></div>
+      <div class="card" style="background:linear-gradient(135deg,#FCEFFB,#FFF1E8)">
+        <div class="card-t">A little tip 💡</div>
+        <div id="pairTip" style="font-weight:600;font-size:15px"></div>
+      </div>
+      <div class="card"><div class="card-t">Go easy on / avoid</div><div id="avoidList"></div></div>
+      <div class="disclaim">Friendly general guidance for a healthy Nepali kitchen — every pregnancy is different, so your midwife or doctor's advice always comes first. 💛</div>
+    </div>
+
+    <!-- FACTS -->
+    <div id="ct-facts" style="display:none">
+      <div class="card" style="background:linear-gradient(135deg,#FFE9F0,#EAF0FF)">
+        <div class="card-t">A note for you 💌</div>
+        <div id="quoteText" style="font-family:'Fredoka';font-weight:500;font-size:19px;line-height:1.45"></div>
+        <button class="btn btn-ghost" style="margin-top:14px" onclick="shuffleQuote()">💫 Another</button>
+      </div>
+      <div class="card"><div class="card-t">Lovely things to do</div><div id="doList"></div></div>
+      <div class="card"><div class="card-t">Best to avoid</div><div id="dontList"></div></div>
+      <div class="disclaim">General wellbeing tips, not medical advice — always follow the guidance of your own doctor or midwife. 💛</div>
+    </div>
+  </section>
+
+  <!-- ============ MORE ============ -->
+  <section class="view" id="v-more">
+    <div class="topbar"><div><div class="hello">Make it yours</div><h1>Settings</h1></div></div>
+    <div class="card">
+      <div class="card-t">Your details</div>
+      <div class="field"><label>Your name</label><input id="sMum" placeholder="Maitruuuu"></div>
+      <div class="field"><label>Due date</label><input type="date" id="sDue"></div>
+      <div class="field"><label>Midwife / doctor phone</label><input id="sPhone" type="tel" placeholder="for the call button"></div>
+      <button class="btn btn-primary" onclick="saveSettings()">Save changes</button>
+    </div>
+
+    <div class="card">
+      <div class="card-t">Backup — keep your memories safe</div>
+      <p class="tiny" style="margin-top:0">Everything is saved only on this phone. Make a backup now and then (and before changing or cleaning up your phone) so nothing is ever lost.</p>
+      <button class="btn btn-mint" style="width:100%;margin-bottom:10px" onclick="shareBackup()">📤 Share backup (WhatsApp, email…)</button>
+      <div class="row-btns">
+        <button class="btn btn-ghost" onclick="exportData()">⬇️ Download</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ Restore</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(event)">
+      <p class="tiny" style="margin-top:12px">Backup is a small <b>.json</b> file. Send it to yourself on WhatsApp or email to keep it safe. On a new phone, open the app, tap <b>Restore</b>, and choose that file — everything comes back. 💛</p>
+    </div>
+
+    <div class="card">
+      <div class="card-t">When to call your provider</div>
+      <p class="tiny" style="margin-top:0">If you notice any of these, contact your midwife or doctor — it's always okay to check.</p>
+      <div id="warnList"></div>
+      <a class="call" id="callLink" href="#">📞 Call my provider</a>
+    </div>
+
+    <div class="card">
+      <div class="card-t">A little note</div>
+      <div class="disclaim">This app is a companion and keepsake made with love — not a medical device. It can't diagnose anything or replace your midwife, doctor, or hospital. Always trust your instincts and reach out to them with any concern. 💛</div>
+      <button class="btn btn-ghost" style="margin-top:12px" onclick="hardReset()">Start over (clear everything)</button>
+    </div>
+  </section>
+
+  <!-- ============ TAB BAR ============ -->
+  <nav class="tabbar">
+    <button class="tab on" data-v="home" onclick="go('home')"><span class="ic">🏡</span>Home</button>
+    <button class="tab" data-v="baby" onclick="go('baby')"><span class="ic">👶</span>Baby</button>
+    <button class="tab" data-v="health" onclick="go('health')"><span class="ic">💗</span>Health</button>
+    <button class="tab" data-v="care" onclick="go('care')"><span class="ic">🍵</span>Care</button>
+    <button class="tab" data-v="plan" onclick="go('plan')"><span class="ic">📋</span>Plan</button>
+  </nav>
+</div>
+
+<!-- ============ SETUP SHEET removed — app opens straight to home ============ -->
+
+<!-- ============ DAILY WELCOME ============ -->
+<div id="welcome" class="welcome"><div class="welcome-in">
+  <div class="w-emoji" id="wEmoji">🌸</div>
+  <div class="w-hi" id="wHi">Hello,</div>
+  <div class="w-name" id="wName">Maitruuuu 💛</div>
+  <div class="w-sub" id="wSub"></div>
+</div></div>
+
+<script>
+"use strict";
+/* ---------------- storage (safe everywhere) ---------------- */
+const KEY='littlebean_v1';
+let mem=null; // in-memory fallback if storage blocked
+function load(){
+  try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(e){return mem;}
+}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){mem=D;}
+}
+let D = load() || {
+  due:'2027-01-07', mum:'Maitruuuu', phone:'',
+  weights:[], moods:[], kicks:[], appts:[], names:[],
+  bag:null
+};
+function defaultBag(){return [
+  {t:'Maternity notes & ID',g:'Documents',p:false},{t:'Birth plan',g:'Documents',p:false},{t:'Insurance / hospital paperwork',g:'Documents',p:false},
+  {t:'Comfy nightwear & robe',g:'For mum',p:false},{t:'Going-home outfit',g:'For mum',p:false},{t:'Toiletries & lip balm',g:'For mum',p:false},
+  {t:'Maternity pads',g:'For mum',p:false},{t:'Nursing bras',g:'For mum',p:false},{t:'Phone charger (long cable)',g:'For mum',p:false},
+  {t:'Snacks & water bottle',g:'For mum',p:false},
+  {t:'Bodysuits / sleepsuits',g:'For baby',p:false},{t:'Muslin cloths',g:'For baby',p:false},{t:'Newborn nappies',g:'For baby',p:false},
+  {t:'Blanket / swaddle',g:'For baby',p:false},{t:'Going-home outfit',g:'For baby',p:false},{t:'Car seat (fitted)',g:'For baby',p:false},
+  {t:'Snacks & change of clothes',g:'For partner',p:false},{t:'Camera / phone',g:'For partner',p:false}
+];}
+if(!D.bag) D.bag = defaultBag();
+const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+
+const WARN=['Vaginal bleeding','A severe or lasting headache','Blurred vision or flashing lights',
+  'Sudden swelling of face, hands or feet','Severe tummy pain','Baby moving less or differently than usual',
+  'A high temperature','Your waters breaking','Lots of vomiting or unable to keep fluids down'];
+
+/* ---------------- week data ---------------- */
+const W={
+4:['⚫','a poppy seed',0.1,'<1 g','Tiny but mighty — the neural tube that becomes the brain and spine is forming.'],
+5:['🍏','an apple seed',0.3,'<1 g','The heart is starting to take shape and will soon begin to beat.'],
+6:['🫛','a sweet pea',0.6,'<1 g','A tiny heartbeat flutters this week, and little limb buds appear.'],
+7:['🫐','a blueberry',1.3,'<1 g','The brain is growing fast and tiny hands and feet are forming.'],
+8:['🍓','a raspberry',1.6,'1 g','Now officially a fetus — fingers, toes and a button nose on the way.'],
+9:['🍒','a cherry',2.3,'2 g','All the essential organs are in place and starting to develop.'],
+10:['🍓','a strawberry',3.1,'4 g','Tiny nails are forming and the body can make small, jerky moves.'],
+11:['🍋‍🟩','a lime',4.1,'7 g','Almost fully formed — just lots and lots of growing to do now.'],
+12:['🟣','a plum',5.4,'14 g','Reflexes kick in: those little fingers can open and close.'],
+13:['🍋','a lemon',7.4,'23 g','Vocal cords and unique tiny fingerprints are forming this week.'],
+14:['🍑','a peach',8.7,'43 g','Baby can squint, frown and maybe even suck a thumb.'],
+15:['🍎','an apple',10.1,'70 g','Bones are getting stronger and baby can sense light.'],
+16:['🥑','an avocado',11.6,'100 g','Tiny facial muscles mean the very first expressions are possible.'],
+17:['🍐','a pear',13,'140 g','A layer of fat begins to form to help keep baby warm.'],
+18:['🫑','a bell pepper',14.2,'190 g','Ears are in position — baby may start to hear muffled sounds.'],
+19:['🥭','a mango',15.3,'240 g','A soft protective coating called vernix now covers the skin.'],
+20:['🍌','a banana',16.4,'300 g','Halfway there! Baby is swallowing and practising for the outside.'],
+21:['🥕','a carrot',26.7,'360 g','Little kicks and rolls may start to feel more noticeable.'],
+22:['🌽','an ear of corn',27.8,'430 g','Senses are sharpening — touch, taste and hearing all developing.'],
+23:['🍊','a grapefruit',28.9,'501 g','Skin is less see-through and the lungs are practising breathing.'],
+24:['🍈','a cantaloupe',30,'600 g','Baby\u2019s face is fully formed and hearing is getting sharper.'],
+25:['🥬','a head of cabbage',34.6,'660 g','Baby is putting on soft baby fat and the skin is smoothing out.'],
+26:['🥒','a zucchini',35.6,'760 g','Eyes begin to open and baby may respond to your voice.'],
+27:['🥦','a cauliflower',36.6,'875 g','Brain activity is ramping up — the third trimester is here!'],
+28:['🍆','an eggplant',37.6,'1.0 kg','Baby can blink, dream (REM sleep) and is gaining weight steadily.'],
+29:['🍠','a butternut squash',38.6,'1.15 kg','Muscles and lungs are maturing; bones are soaking up calcium.'],
+30:['🥥','a coconut',39.9,'1.32 kg','Baby\u2019s eyesight is developing, though it stays blurry a while.'],
+31:['🍍','a pineapple',41.1,'1.5 kg','Rapid brain growth this week — lots of new connections forming.'],
+32:['🎃','a squash',42.4,'1.7 kg','Practising breathing — baby usually settles head-down soon.'],
+33:['🍈','a honeydew melon',43.7,'1.92 kg','Bones are hardening — except the soft, flexible little skull.'],
+34:['🍈','a cantaloupe',45,'2.15 kg','The vernix thickens and the nervous system keeps maturing.'],
+35:['🍯','a honeydew',46.2,'2.38 kg','Most development is done — now it\u2019s mostly growing bigger.'],
+36:['🥬','a head of romaine',47.4,'2.62 kg','Baby is likely head-down, getting into position for birth.'],
+37:['🥬','a bunch of chard',48.6,'2.86 kg','Early term — lungs and brain are still putting on finishing touches.'],
+38:['🍉','a small watermelon',49.8,'3.08 kg','A firm little grip, and organs ready for the outside world.'],
+39:['🍉','a watermelon',50.7,'3.29 kg','Full term! Baby is just adding the last bit of cozy fat.'],
+40:['🎃','a small pumpkin',51.2,'3.46 kg','Due any day now — you grew a whole human. Incredible. 💛']
+};
+const MOODS=[['😄','Great'],['😊','Good'],['😴','Tired'],['🤢','Queasy'],['🥰','Loved'],['😟','Anxious'],['😢','Low'],['🤗','Excited'],['😣','Achy']];
+
+/* ---------------- date / week math ---------------- */
+const DAY=86400000;
+function today(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function ymd(d){return new Date(d).toISOString().slice(0,10);}
+function preg(){ // returns {days,week,dayrem,daysLeft,tri,pct} or null
+  if(!D.due) return null;
+  const due=new Date(D.due); due.setHours(0,0,0,0);
+  const daysLeft=Math.round((due-today())/DAY);
+  let dp=280-daysLeft; if(dp<0)dp=0; if(dp>294)dp=294;
+  const week=Math.floor(dp/7), dayrem=dp%7;
+  const tri = week<13?1 : week<28?2 : 3;
+  const pct=Math.min(100,Math.round(dp/280*100));
+  return {week,dayrem,daysLeft,tri,pct,dp};
+}
+function wkData(w){ if(w<4) return null; if(w>40) w=40; return W[w]; }
+
+/* ---------------- navigation ---------------- */
+function go(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+  document.getElementById('v-'+v).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  window.scrollTo(0,0);
+  if(v==='home'){heroStart();} else {heroStop(); stopHeartbeat();}
+  if(v==='more') fillSettings();
+  if(v==='baby') renderBaby();
+  if(v==='care') renderCare();
+}
+
+/* ---------------- HOME ---------------- */
+function renderHome(){
+  document.getElementById('homeTitle').textContent=D.mum||'Maitruuuu';
+  document.getElementById('greet').textContent='Hello 👋';
+  if(D.hbHintSeen===true){const hh=document.getElementById('hbHint'); if(hh)hh.classList.add('hidden');}
+  const p=preg();
+  if(!p){return;}
+  document.getElementById('triPill').textContent='Trimester '+p.tri;
+  document.getElementById('datePill').textContent='Due '+fmtDate(D.due);
+  const wd=wkData(p.week);
+  document.getElementById('heroFruit').textContent= wd?wd[0]:'🌱';
+  document.getElementById('heroWk').textContent= p.week<4?'Early days':'Week '+p.week;
+  document.getElementById('heroSz').textContent= wd?('about '+wd[1]):'too tiny to measure 🥚';
+  const days=Math.max(0,p.daysLeft);
+  if(!homeAnimated){
+    animateNumber(document.getElementById('cDays'),days,1000);
+    animateNumber(document.getElementById('cWeeks'),p.week,1000);
+    animateNumber(document.getElementById('cPct'),p.pct,1000,'%');
+    homeAnimated=true;
+  }else{
+    document.getElementById('cDays').textContent=days;
+    document.getElementById('cWeeks').textContent=p.week;
+    document.getElementById('cPct').textContent=p.pct+'%';
+  }
+  const bar=document.getElementById('heroBar');
+  requestAnimationFrame(()=>{bar.style.width=p.pct+'%';});
+  document.getElementById('homeDev').textContent= wd?wd[4]:'These are the very first, precious weeks. So much is beginning. 🌱';
+  // minis
+  const lw=D.weights[D.weights.length-1];
+  document.getElementById('mWeight').textContent= lw?lw.kg+'kg':'—';
+  const lm=D.moods[D.moods.length-1];
+  document.getElementById('mMood').textContent= lm?lm.e:'—';
+  const lk=D.kicks[D.kicks.length-1];
+  document.getElementById('mKick').textContent= lk?lk.count+'👣':'—';
+  // next appt
+  renderNextAppt();
+}
+function renderNextAppt(){
+  const up=D.appts.filter(a=>!a.done && a.date>=ymd(today())).sort((a,b)=>a.date.localeCompare(b.date));
+  const card=document.getElementById('nextApptCard');
+  if(up.length){card.style.display='block';
+    const a=up[0];
+    document.getElementById('nextAppt').innerHTML=
+      '<div class="item" style="padding-top:0"><div class="dot" style="background:#EAF7F3">📅</div><div class="body"><div class="title">'+esc(a.title)+'</div><div class="meta">'+fmtDate(a.date)+(a.time?' · '+a.time:'')+'</div></div></div>';
+  } else card.style.display='none';
+}
+function fmtDate(s){if(!s)return '—';const d=new Date(s);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------------- BABY ---------------- */
+let viewWeek=null;
+function renderBaby(){
+  const p=preg();
+  if(viewWeek===null) viewWeek = p? Math.max(4,Math.min(40,p.week)) : 12;
+  const w=viewWeek, wd=wkData(w);
+  document.getElementById('bWk').textContent='Week '+w;
+  document.getElementById('bSub').textContent= (p&&w===Math.max(4,Math.min(40,p.week)))?'this is you right now ✨':'';
+  document.getElementById('bToday').style.display=(p)?'block':'none';
+  if(wd){
+    document.getElementById('bFruit').textContent=wd[0];
+    document.getElementById('bSize').textContent='Size of '+wd[1];
+    document.getElementById('bLen').textContent=wd[2]+' cm';
+    document.getElementById('bWt').textContent=wd[3];
+    document.getElementById('bDev').textContent=wd[4];
+  }
+}
+function stepWeek(n){viewWeek=Math.max(4,Math.min(40,(viewWeek||12)+n));renderBaby();}
+function resetBabyToCurrent(){const p=preg();if(p){viewWeek=Math.max(4,Math.min(40,p.week));renderBaby();}}
+
+/* ---------------- HEALTH: tabs ---------------- */
+function healthTab(t){
+  ['kick','weight','mood'].forEach(x=>{
+    document.getElementById('ht-'+x).style.display=x===t?'block':'none';
+    document.getElementById('seg-'+x).classList.toggle('on',x===t);
+  });
+  if(t==='weight'){document.getElementById('wDate').value=ymd(today());renderWeights();}
+  if(t==='mood'){renderMoodPicker();renderMoods();}
+  if(t==='kick')renderKicks();
+}
+
+/* kicks */
+let kickCount=0, kickStart=null, kickTick=null;
+function tapKick(){
+  if(!kickStart){kickStart=Date.now();kickTick=setInterval(updKickTimer,1000);}
+  kickCount++;
+  const nEl=document.getElementById('kickN');
+  nEl.textContent=kickCount;
+  nEl.classList.remove('pop'); void nEl.offsetWidth; nEl.classList.add('pop');
+  document.getElementById('kickGoal').textContent=Math.min(10,kickCount);
+  rippleKick();
+  navigator.vibrate&&navigator.vibrate(15);
+}
+function updKickTimer(){
+  if(!kickStart)return;
+  const s=Math.floor((Date.now()-kickStart)/1000);
+  document.getElementById('kickTimer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function resetKick(){kickCount=0;kickStart=null;clearInterval(kickTick);
+  document.getElementById('kickN').textContent='0';document.getElementById('kickGoal').textContent='0';document.getElementById('kickTimer').textContent='0:00';}
+function saveKick(){
+  if(kickCount===0){toast('Tap a few kicks first 👣');return;}
+  const dur=kickStart?Math.round((Date.now()-kickStart)/60000):0;
+  D.kicks.push({date:new Date().toISOString(),count:kickCount,mins:dur});persist();
+  resetKick();renderKicks();renderHome();celebrate();toast('Session saved 💚');
+}
+function renderKicks(){
+  const el=document.getElementById('kickList');
+  const list=D.kicks.slice().reverse();
+  if(!list.length){el.innerHTML=emptyHTML('👣','No sessions yet','Tap the big button to count baby\u2019s movements.');return;}
+  el.innerHTML=list.map((k,i)=>{
+    const realIdx=D.kicks.length-1-i;
+    const d=new Date(k.date);
+    return '<div class="item"><div class="dot" style="background:#EAF7F3">👣</div><div class="body"><div class="title">'+k.count+' movements</div><div class="meta">'+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+k.mins+' min</div></div><button class="x" onclick="delItem(\'kicks\','+realIdx+')">✕</button></div>';
+  }).join('');
+}
+
+/* weight */
+function addWeight(){
+  const kg=parseFloat(document.getElementById('wKg').value);
+  const date=document.getElementById('wDate').value||ymd(today());
+  if(!kg||kg<=0){toast('Pop in a weight first ⚖️');return;}
+  D.weights.push({date,kg:Math.round(kg*10)/10});
+  D.weights.sort((a,b)=>a.date.localeCompare(b.date));persist();
+  document.getElementById('wKg').value='';renderWeights();renderHome();toast('Saved 💛');
+}
+function renderWeights(){
+  const el=document.getElementById('wList');const sp=document.getElementById('wSpark');
+  if(!D.weights.length){sp.style.display='none';el.innerHTML=emptyHTML('⚖️','No entries yet','Add your weight now and then to see your journey.');return;}
+  // sparkline
+  if(D.weights.length>=2){
+    sp.style.display='block';
+    const vals=D.weights.map(w=>w.kg),min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
+    const n=vals.length, pts=vals.map((v,i)=>[i/(n-1)*290+5, 80-((v-min)/rng)*70]);
+    const path='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L ');
+    sp.innerHTML='<path d="'+path+'"/>'+pts.map(p=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5"/>').join('');
+  } else sp.style.display='none';
+  el.innerHTML=D.weights.slice().reverse().map((w)=>{
+    const realIdx=D.weights.indexOf(w);
+    return '<div class="item"><div class="dot" style="background:#FFF1EB">⚖️</div><div class="body"><div class="title">'+w.kg+' kg</div><div class="meta">'+fmtDate(w.date)+'</div></div><button class="x" onclick="delItem(\'weights\','+realIdx+')">✕</button></div>';
+  }).join('');
+}
+
+/* mood */
+let pickedMood=null;
+function renderMoodPicker(){
+  document.getElementById('moodPicker').innerHTML=MOODS.map((m,i)=>
+    '<button class="moodopt'+(pickedMood===i?' sel':'')+'" onclick="pickMood('+i+')"><span class="e">'+m[0]+'</span>'+m[1]+'</button>').join('');
+}
+function pickMood(i){pickedMood=i;renderMoodPicker();}
+function addMood(){
+  if(pickedMood===null){toast('Pick how you feel 💗');return;}
+  const m=MOODS[pickedMood];
+  D.moods.push({date:new Date().toISOString(),e:m[0],label:m[1],note:document.getElementById('moodNote').value.trim()});
+  persist();pickedMood=null;document.getElementById('moodNote').value='';
+  renderMoodPicker();renderMoods();renderHome();toast('Noted 💗');
+}
+function renderMoods(){
+  const el=document.getElementById('moodList');const list=D.moods.slice().reverse();
+  if(!list.length){el.innerHTML=emptyHTML('💗','No moods yet','How you feel matters too — log your first one.');return;}
+  el.innerHTML=list.map(m=>{
+    const realIdx=D.moods.indexOf(m);const d=new Date(m.date);
+    return '<div class="item"><div class="dot" style="background:#FFF1EB;font-size:22px">'+m.e+'</div><div class="body"><div class="title">'+m.label+(m.note?'':'')+'</div><div class="meta">'+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+(m.note?' · '+esc(m.note):'')+'</div></div><button class="x" onclick="delItem(\'moods\','+realIdx+')">✕</button></div>';
+  }).join('');
+}
+
+/* ---------------- PLAN: tabs ---------------- */
+function planTab(t){
+  ['appt','names','bag'].forEach(x=>{
+    document.getElementById('pt-'+x).style.display=x===t?'block':'none';
+    document.getElementById('seg-'+x).classList.toggle('on',x===t);
+  });
+  if(t==='appt'){document.getElementById('aDate').value=document.getElementById('aDate').value||ymd(today());renderAppts();}
+  if(t==='names')renderNames();
+  if(t==='bag')renderBag();
+}
+/* appts */
+function addAppt(){
+  const title=document.getElementById('aTitle').value.trim();
+  if(!title){toast('What\u2019s the appointment for?');return;}
+  D.appts.push({title,date:document.getElementById('aDate').value||ymd(today()),time:document.getElementById('aTime').value,notes:document.getElementById('aNotes').value.trim(),done:false});
+  persist();
+  document.getElementById('aTitle').value='';document.getElementById('aTime').value='';document.getElementById('aNotes').value='';
+  renderAppts();renderHome();toast('Added 📅');
+}
+function renderAppts(){
+  const el=document.getElementById('apptList');
+  const list=D.appts.slice().sort((a,b)=>(a.done-b.done)||a.date.localeCompare(b.date));
+  if(!list.length){el.innerHTML=emptyHTML('📅','No appointments yet','Add scans and check-ups so nothing slips by.');return;}
+  el.innerHTML=list.map(a=>{
+    const realIdx=D.appts.indexOf(a);
+    return '<div class="item'+(a.done?' packed':'')+'"><button class="check'+(a.done?' on':'')+'" onclick="toggleAppt('+realIdx+')">'+(a.done?'✓':'')+'</button><div class="body"><div class="title">'+esc(a.title)+'</div><div class="meta">'+fmtDate(a.date)+(a.time?' · '+a.time:'')+(a.notes?'<br>'+esc(a.notes):'')+'</div></div><button class="x" onclick="delItem(\'appts\','+realIdx+')">✕</button></div>';
+  }).join('');
+}
+function toggleAppt(i){D.appts[i].done=!D.appts[i].done;persist();renderAppts();renderHome();}
+/* names */
+function addName(){
+  const name=document.getElementById('nName').value.trim();
+  if(!name){toast('Type a name first 🍼');return;}
+  D.names.push({name,gender:document.getElementById('nGender').value,note:document.getElementById('nNote').value.trim(),fav:false});
+  persist();document.getElementById('nName').value='';document.getElementById('nNote').value='';renderNames();toast('Added 🍼');
+}
+function renderNames(){
+  const el=document.getElementById('nameList');
+  const list=D.names.slice().sort((a,b)=>(b.fav-a.fav));
+  if(!list.length){el.innerHTML=emptyHTML('🍼','No names yet','Start a wishlist — tap the heart for the keepers.');return;}
+  const ic={girl:'👧',boy:'👦',any:'✨'};
+  el.innerHTML=list.map(nm=>{
+    const realIdx=D.names.indexOf(nm);
+    return '<div class="item"><div class="dot" style="background:#FFF1EB">'+ic[nm.gender]+'</div><div class="body"><div class="title">'+esc(nm.name)+'</div><div class="meta">'+(nm.note?esc(nm.note):nm.gender)+'</div></div><button class="heart'+(nm.fav?' fav':'')+'" onclick="favName('+realIdx+')">'+(nm.fav?'❤️':'🤍')+'</button><button class="x" onclick="delItem(\'names\','+realIdx+')">✕</button></div>';
+  }).join('');
+}
+function favName(i){D.names[i].fav=!D.names[i].fav;persist();renderNames();}
+/* bag */
+function renderBag(){
+  const el=document.getElementById('bagList');
+  const groups=['Documents','For mum','For baby','For partner','Custom'];
+  let html='';
+  groups.forEach(g=>{
+    const items=D.bag.filter(b=>(b.g||'Custom')===g);
+    if(!items.length)return;
+    html+='<div class="grouphd">'+g+'</div>';
+    items.forEach(b=>{const realIdx=D.bag.indexOf(b);
+      html+='<div class="item'+(b.p?' packed':'')+'"><button class="check'+(b.p?' on':'')+'" onclick="toggleBag('+realIdx+')">'+(b.p?'✓':'')+'</button><div class="body"><div class="title">'+esc(b.t)+'</div></div>'+((b.g==='Custom')?'<button class="x" onclick="delItem(\'bag\','+realIdx+')">✕</button>':'')+'</div>';
+    });
+  });
+  const done=D.bag.filter(b=>b.p).length;
+  el.innerHTML='<div class="meta" style="margin-bottom:6px;font-weight:800">'+done+' of '+D.bag.length+' packed</div>'+html;
+}
+function toggleBag(i){D.bag[i].p=!D.bag[i].p;persist();renderBag();}
+function addBag(){
+  const t=document.getElementById('bagItem').value.trim();if(!t)return;
+  D.bag.push({t,g:'Custom',p:false});persist();document.getElementById('bagItem').value='';renderBag();
+}
+
+/* ---------------- generic ---------------- */
+function delItem(arr,i){D[arr].splice(i,1);persist();
+  ({kicks:renderKicks,weights:renderWeights,moods:renderMoods,appts:renderAppts,names:renderNames,bag:renderBag}[arr])();
+  renderHome();}
+function emptyHTML(e,t,s){return '<div class="empty"><span class="e">'+e+'</span><b>'+t+'</b><br>'+s+'</div>';}
+
+/* ---------------- SETTINGS ---------------- */
+function fillSettings(){
+  document.getElementById('sMum').value=D.mum||'';
+  document.getElementById('sDue').value=D.due||'';
+  document.getElementById('sPhone').value=D.phone||'';
+  document.getElementById('warnList').innerHTML=WARN.map(w=>'<div class="warn-li"><span class="b">›</span><span>'+w+'</span></div>').join('');
+  const call=document.getElementById('callLink');
+  if(D.phone){call.href='tel:'+D.phone.replace(/\s/g,'');call.style.opacity=1;}
+  else{call.href='#';call.style.opacity=.5;}
+}
+function saveSettings(){
+  D.mum=document.getElementById('sMum').value.trim()||'Maitruuuu';
+  D.due=document.getElementById('sDue').value||D.due;
+  D.phone=document.getElementById('sPhone').value.trim();
+  persist();viewWeek=null;renderHome();fillSettings();toast('Saved 💛');
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='little-bean-backup-'+ymd(today())+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup downloaded ⬇️');
+}
+async function shareBackup(){
+  const json=JSON.stringify(D,null,2);
+  const fname='little-bean-backup-'+ymd(today())+'.json';
+  try{
+    const file=new File([json],fname,{type:'application/json'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'My pregnancy backup',text:'My pregnancy app backup 💛 — keep this safe!'});
+      return;
+    }
+  }catch(e){ if(e&&e.name==='AbortError') return; }
+  exportData(); // fallback when sharing files isn't supported
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);D=Object.assign(D,o);if(!D.bag)D.bag=defaultBag();persist();viewWeek=null;renderHome();fillSettings();toast('Restored 💚');}catch(err){toast('Couldn\u2019t read that file');}};
+  r.readAsText(f);
+}
+function hardReset(){
+  if(confirm('This clears everything on this phone. Make sure you have a backup first. Continue?')){
+    try{localStorage.removeItem(KEY);}catch(e){}mem=null;location.reload();
+  }
+}
+
+/* ---------------- CARE: eat + facts ---------------- */
+const EAT_IDEAS=[
+['🥣','Chiura with fresh dahi — light, gut-friendly and an easy calcium + energy hit.'],
+['🥜','A small handful of roasted chana with a little jaggery (chaku) — iron with a touch of sweetness.'],
+['🥛','Warm milk with a pinch of haldi before bed — calcium and a calmer night\u2019s sleep.'],
+['🍌','A banana with a few soaked almonds — eases cramps and tops up your energy.'],
+['🥚','A boiled egg with a little pepper — protein and choline for baby\u2019s brain.'],
+['🍵','Weak, warm ginger (aduwa) tea — gently settles a queasy tummy.'],
+['🍠','Boiled sweet potato or pumpkin (farsi) — vitamin A for baby\u2019s eyes and skin.'],
+['🥭','A few cubes of ripe papaya or mango — fibre and vitamin C (ripe only!).'],
+['🌽','Steamed makai (corn) with lemon — fibre and a satisfying chew.'],
+['🥥','A glass of mohi (buttermilk) — cooling, probiotic and easy to digest.'],
+['🍊','A juicy orange or junar — vitamin C helps your body absorb iron.'],
+['🫘','Warm dal with a squeeze of lemon — protein, folate and better iron uptake.'],
+['🥬','Lightly cooked saag (palungo) with a little ghee — iron, folate and calcium.'],
+['🌰','Soaked dates (chhohara) — iron and natural energy for the afternoon dip.']
+];
+const POWER=[
+['🫘','Dal &amp; beans (rajma, masoor, kalo dal)','Protein, folate and iron — builds baby\u2019s cells and helps prevent neural-tube defects.'],
+['🥬','Green saag (palungo, rayo, broccoli)','Folate, iron, calcium and fibre — supports growth and keeps digestion comfortable.'],
+['🥛','Milk, dahi &amp; paneer','Calcium and protein for baby\u2019s bones and teeth; dahi adds gut-friendly probiotics.'],
+['🥚','Well-cooked eggs','Protein and choline — key building blocks for baby\u2019s brain and memory.'],
+['🐟','Cooked fish (low-mercury)','Omega-3 (DHA) supports baby\u2019s brain and eyesight. Always cooked right through.'],
+['🍗','Lean meat &amp; chicken','Iron, B12 and protein — helps make the extra blood your body now needs.'],
+['🍊','Citrus, guava &amp; amala','Vitamin C boosts immunity and helps you absorb iron from dal and saag.'],
+['🍈','Ripe papaya, mango, pomegranate','Vitamins, fibre and iron (anaar) for energy and healthy digestion. Ripe only.'],
+['🥜','Nuts &amp; seeds (almond, walnut, til)','Healthy fats and omega-3 for brain growth, plus iron and magnesium.'],
+['🍠','Sweet potato &amp; pumpkin','Beta-carotene turns into vitamin A — vital for baby\u2019s eyes, skin and organs.'],
+['🌾','Whole grains (brown rice, roti, oats)','Steady, slow energy and fibre to keep you full and comfortable.'],
+['🫚','Ginger &amp; lemon','Eases nausea and brightens meals with no risk at all.']
+];
+const PAIR='Iron loves vitamin C. Add lemon, tomato or an orange to your dal and saag, and your body absorbs far more iron — important for your energy and baby\u2019s oxygen supply. A cup of tea right after a meal does the opposite, so enjoy tea between meals instead.';
+const AVOID=[
+['🚫','Raw or unripe papaya','Unripe papaya has compounds traditionally avoided in pregnancy. Well-ripened papaya in moderation is fine.'],
+['🍳','Raw / runny eggs &amp; undercooked meat','Risk of infection (salmonella, listeria). Cook everything fully.'],
+['🥛','Unpasteurised (raw) milk &amp; soft cheeses','Can carry listeria — always boil raw milk before drinking.'],
+['☕','Too much tea &amp; coffee','Keep caffeine modest — about one to two cups of milk tea a day. It adds up quickly.'],
+['🍷','Alcohol','Best avoided completely, all the way through.'],
+['🥗','Street cut-fruit &amp; raw salads with unsafe water','Wash produce well at home; be cautious with raw food eaten out.'],
+['🍍','Large amounts of pineapple','A small portion is fine; very large amounts are traditionally avoided.'],
+['🍜','Lots of fried &amp; instant snacks (wai wai etc.)','Okay once in a while, but go easy — salty and low on nutrition.']
+];
+const DO_LIST=[
+'Take your folic acid and iron as advised — they protect baby\u2019s development and your energy.',
+'Sip water through the whole day.',
+'Move gently — a daily walk or light stretching helps sleep, mood and swelling.',
+'From later pregnancy, rest and sleep on your side (left is lovely), not flat on your back.',
+'Keep every antenatal check-up, even when you feel perfectly well.',
+'Eat small, frequent, freshly cooked warm meals.',
+'Rest when your body asks. Naps are productive right now. 💛'
+];
+const DONT_LIST=[
+'Smoking and second-hand smoke.',
+'Alcohol, completely.',
+'Self-medicating — check with your doctor before any medicine, even common ones.',
+'Long, very hot baths, saunas or steam.',
+'Heavy lifting and standing for very long stretches.',
+'Lying flat on your back for long periods late in pregnancy.',
+'Skipping meals — it makes nausea and tiredness worse.'
+];
+const QUOTES=[
+'Your body is doing something extraordinary, even on the quiet days.',
+'One day at a time, one heartbeat at a time. You\u2019re doing beautifully.',
+'Rest is not laziness — it\u2019s how you grow a whole new person.',
+'You are stronger than you feel and braver than you know.',
+'Every kick is a little hello from someone who already loves you.',
+'Be gentle with yourself today. You\u2019re carrying so much hope.',
+'Slow mornings and deep breaths — you and baby have all the time you need.',
+'Trust your body. It has known how to do this since the very beginning.',
+'The tiredness is real, and so is the miracle. Both can be true at once.',
+'You don\u2019t have to be perfect. You just have to be here — and you are.'
+];
+function doy(){const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/DAY);}
+let careCur='eat', eatOff=0, qOff=0;
+function careTab(t){
+  careCur=t;
+  document.getElementById('ct-eat').style.display=t==='eat'?'block':'none';
+  document.getElementById('ct-facts').style.display=t==='facts'?'block':'none';
+  document.getElementById('seg-eat').classList.toggle('on',t==='eat');
+  document.getElementById('seg-facts').classList.toggle('on',t==='facts');
+  if(t==='eat')renderEat();else renderFacts();
+}
+function renderCare(){careTab(careCur);}
+function infoCard(e,t,d){return '<div class="item"><div class="dot">'+e+'</div><div class="body"><div class="title" style="white-space:normal">'+t+'</div><div class="meta" style="white-space:normal">'+d+'</div></div></div>';}
+function factLi(sym,t,col){return '<div class="warn-li"><span class="b" style="color:'+col+'">'+sym+'</span><span>'+t+'</span></div>';}
+function renderEat(){
+  const i=(doy()+eatOff)%EAT_IDEAS.length;
+  document.getElementById('eatEmoji').textContent=EAT_IDEAS[i][0];
+  document.getElementById('eatText').textContent=EAT_IDEAS[i][1];
+  document.getElementById('powerList').innerHTML=POWER.map(p=>infoCard(p[0],p[1],p[2])).join('');
+  document.getElementById('pairTip').textContent=PAIR;
+  document.getElementById('avoidList').innerHTML=AVOID.map(p=>infoCard(p[0],p[1],p[2])).join('');
+}
+function shuffleEat(){eatOff++;renderEat();toast('Here\u2019s another 🍽️');}
+function renderFacts(){
+  const i=(doy()+qOff)%QUOTES.length;
+  document.getElementById('quoteText').textContent='\u201C'+QUOTES[i]+'\u201D';
+  document.getElementById('doList').innerHTML=DO_LIST.map(t=>factLi('✓',t,'var(--mint-deep)')).join('');
+  document.getElementById('dontList').innerHTML=DONT_LIST.map(t=>factLi('✕',t,'var(--coral-deep)')).join('');
+}
+function shuffleQuote(){qOff++;renderFacts();}
+
+/* ---------------- toast ---------------- */
+let toastT;
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;left:50%;bottom:calc(var(--tab-h) + 18px);transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:800;font-size:14px;z-index:99;opacity:0;transition:.25s;box-shadow:var(--shadow);max-width:90%';
+    document.body.appendChild(t);}
+  t.textContent=msg;requestAnimationFrame(()=>{t.style.opacity=1;t.style.transform='translateX(-50%) translateY(0)';});
+  clearTimeout(toastT);toastT=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateX(-50%) translateY(20px)';},1900);
+}
+
+/* ---------------- premium motion: hero canvas ---------------- */
+let homeAnimated=false;
+let heroCv=null,heroCtx=null,heroParts=[],heroAnim=null,heroDPR=1;
+function heroInit(){
+  heroCv=document.getElementById('heroCanvas'); if(!heroCv)return;
+  heroCtx=heroCv.getContext('2d'); heroResize(); heroParts=[];
+  const n=RM?0:26;
+  for(let i=0;i<n;i++) heroParts.push(heroSpawn(true));
+}
+function heroResize(){
+  if(!heroCv||!heroCtx)return;
+  heroDPR=Math.min(2,window.devicePixelRatio||1);
+  const w=heroCv.clientWidth||1,h=heroCv.clientHeight||1;
+  heroCv.width=w*heroDPR; heroCv.height=h*heroDPR;
+  heroCtx.setTransform(heroDPR,0,0,heroDPR,0,0);
+}
+function heroSpawn(rand){
+  const w=heroCv.clientWidth||320,h=heroCv.clientHeight||220;
+  return {x:Math.random()*w, y:rand?Math.random()*h:h+8, r:2+Math.random()*5,
+    vy:-(0.10+Math.random()*0.30), vx:(Math.random()-0.5)*0.18,
+    a:0.10+Math.random()*0.30, ph:Math.random()*6.28};
+}
+function heroFrame(t){
+  if(!heroCtx){heroAnim=null;return;}
+  const w=heroCv.clientWidth,h=heroCv.clientHeight;
+  heroCtx.clearRect(0,0,w,h);
+  const breathe=0.82+0.18*Math.sin(t/1700);
+  for(const p of heroParts){
+    p.y+=p.vy; p.x+=p.vx; p.ph+=0.02;
+    if(p.y<-8) Object.assign(p,heroSpawn(false));
+    heroCtx.beginPath();
+    heroCtx.globalAlpha=p.a*(0.6+0.4*Math.sin(p.ph))*breathe;
+    heroCtx.fillStyle='#ffffff';
+    heroCtx.arc(p.x,p.y,p.r,0,6.283); heroCtx.fill();
+  }
+  heroCtx.globalAlpha=1;
+  heroAnim=requestAnimationFrame(heroFrame);
+}
+function heroStart(){ if(RM||!heroCv||heroAnim)return; heroAnim=requestAnimationFrame(heroFrame); }
+function heroStop(){ if(heroAnim){cancelAnimationFrame(heroAnim);heroAnim=null;} }
+
+/* ---------------- premium motion: count-up + confetti ---------------- */
+function animateNumber(el,to,dur,suffix){
+  suffix=suffix||''; dur=dur||950;
+  if(RM){el.textContent=to+suffix;return;}
+  const start=performance.now();
+  (function fr(t){const p=Math.min(1,(t-start)/dur);const e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(to*e)+suffix; if(p<1)requestAnimationFrame(fr);})(start);
+}
+function celebrate(){
+  if(RM)return;
+  const cv=document.createElement('canvas');
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120';
+  document.body.appendChild(cv);
+  const ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=window.innerWidth,H=window.innerHeight;
+  cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=['#FF8A6B','#4ECBAE','#FFC75F','#A78BD9','#FF9EC0','#7FC8F0'],parts=[];
+  for(let i=0;i<110;i++)parts.push({x:W/2+(Math.random()-0.5)*140,y:H*0.30,
+    vx:(Math.random()-0.5)*9,vy:-6-Math.random()*9,g:0.22+Math.random()*0.10,
+    s:5+Math.random()*7,rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.3,
+    col:cols[i%cols.length],life:0,max:90+Math.random()*45,sq:Math.random()<0.5});
+  let frame=0;
+  (function tick(){ctx.clearRect(0,0,W,H);frame++;let alive=false;
+    for(const p of parts){ if(p.life>p.max)continue; alive=true;
+      p.life++; p.vy+=p.g; p.vx*=0.99; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha=Math.max(0,1-p.life/p.max); ctx.fillStyle=p.col;
+      if(p.sq)ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);
+      else{ctx.beginPath();ctx.arc(0,0,p.s/2,0,6.28);ctx.fill();}
+      ctx.restore(); }
+    if(alive&&frame<220)requestAnimationFrame(tick); else cv.remove();
+  })();
+}
+function rippleKick(){
+  const btn=document.getElementById('kickBtn'); if(!btn)return;
+  const r=document.createElement('span'); r.className='kripple';
+  btn.appendChild(r); setTimeout(()=>r.remove(),650);
+}
+
+/* ---------------- heartbeat sound (synthesised, no audio files) ---------------- */
+let actx=null,hbOn=false,hbTimer=null,hbAuto=null;
+function thump(time,freq,dur,vol){
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(freq,time);
+  o.frequency.exponentialRampToValueAtTime(freq*0.55,time+dur);
+  g.gain.setValueAtTime(0.0001,time);
+  g.gain.exponentialRampToValueAtTime(vol,time+0.018);
+  g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+  o.connect(g).connect(actx.destination); o.start(time); o.stop(time+dur+0.05);
+}
+function beat(time){ thump(time,58,0.17,0.5); thump(time+0.21,46,0.22,0.34); }
+function toggleHeartbeat(){
+  if(D.hbHintSeen!==true){D.hbHintSeen=true;persist();const hh=document.getElementById('hbHint');if(hh)hh.classList.add('hidden');}
+  tryEnableTilt(true); // iOS tilt permission rides on this tap gesture
+  if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}}
+  if(actx.state==='suspended')actx.resume();
+  if(hbOn){stopHeartbeat();return;}
+  hbOn=true; const f=document.getElementById('heroFruit'); if(f)f.classList.add('beating');
+  const iv=0.86; let next=actx.currentTime+0.06;
+  (function sched(){ if(!hbOn)return;
+    while(next<actx.currentTime+1){ beat(next); next+=iv; }
+    hbTimer=setTimeout(sched,200);
+  })();
+  clearTimeout(hbAuto); hbAuto=setTimeout(stopHeartbeat,14000);
+}
+function stopHeartbeat(){ hbOn=false; clearTimeout(hbTimer); clearTimeout(hbAuto);
+  const f=document.getElementById('heroFruit'); if(f)f.classList.remove('beating'); }
+
+/* ---------------- parallax: tilt + touch + scroll ---------------- */
+let tiltOn=false,heroTx=0,heroTy=0,heroSy=0;
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function applyHero(){
+  const w=document.getElementById('heroFruitWrap');
+  if(w)w.style.transform='translate('+heroTx.toFixed(1)+'px,'+(heroTy+heroSy).toFixed(1)+'px)';
+  if(heroCv)heroCv.style.transform='translate('+(-heroTx*0.5).toFixed(1)+'px,'+(-heroTy*0.5).toFixed(1)+'px)';
+}
+function onTilt(e){ if(RM)return;
+  const g=clamp(e.gamma||0,-22,22), b=clamp((e.beta||0)-42,-22,22);
+  heroTx=g/22*14; heroTy=b/22*9; applyHero();
+}
+function tryEnableTilt(gesture){
+  if(RM||tiltOn)return;
+  const DOE=window.DeviceOrientationEvent;
+  if(DOE && typeof DOE.requestPermission==='function'){
+    if(gesture){DOE.requestPermission().then(s=>{if(s==='granted'){window.addEventListener('deviceorientation',onTilt);tiltOn=true;}}).catch(()=>{});}
+  }else if(DOE){ window.addEventListener('deviceorientation',onTilt); tiltOn=true; }
+}
+function initParallax(){
+  if(RM)return;
+  const hero=document.querySelector('.hero'); if(!hero)return;
+  hero.addEventListener('touchmove',ev=>{ if(tiltOn)return; const t=ev.touches[0],r=hero.getBoundingClientRect();
+    heroTx=(((t.clientX-r.left)/r.width)-0.5)*2*12; heroTy=(((t.clientY-r.top)/r.height)-0.5)*2*8; applyHero(); },{passive:true});
+  hero.addEventListener('touchend',()=>{ if(tiltOn)return; heroTx=0;heroTy=0;applyHero(); });
+  hero.addEventListener('mousemove',ev=>{ if(tiltOn)return; const r=hero.getBoundingClientRect();
+    heroTx=(((ev.clientX-r.left)/r.width)-0.5)*2*12; heroTy=(((ev.clientY-r.top)/r.height)-0.5)*2*8; applyHero(); });
+  hero.addEventListener('mouseleave',()=>{ if(tiltOn)return; heroTx=0;heroTy=0;applyHero(); });
+  window.addEventListener('scroll',()=>{ heroSy=clamp(window.scrollY*0.18,0,40); applyHero(); },{passive:true});
+  tryEnableTilt(false); // Android / desktop need no permission
+}
+
+/* ---------------- daily welcome + milestones ---------------- */
+function maybeWelcome(){
+  const td=ymd(today());
+  if(D.lastWelcome===td){checkMilestone();return;}
+  D.lastWelcome=td; persist();
+  const h=new Date().getHours();
+  const hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const p=preg(),wd=p?wkData(p.week):null;
+  document.getElementById('wHi').textContent=hi+',';
+  document.getElementById('wName').textContent=(D.mum||'Maitruuuu')+' 💛';
+  document.getElementById('wEmoji').textContent=wd?wd[0]:'🌸';
+  document.getElementById('wSub').textContent=p?('Week '+p.week+' · '+Math.max(0,p.daysLeft)+' days to meet baby'):'';
+  const el=document.getElementById('welcome'); el.classList.add('show');
+  let done=false;
+  const dismiss=()=>{ if(done)return; done=true; el.classList.remove('show');
+    el.removeEventListener('click',dismiss); setTimeout(checkMilestone,450); };
+  el.addEventListener('click',dismiss);
+  setTimeout(dismiss, RM?500:2600);
+}
+function checkMilestone(){
+  const p=preg(); if(!p){return;}
+  const pw=D.lastWeek, pt=D.lastTri;
+  if(pw!==undefined && p.week>pw && p.week>=4 && p.week<=40){
+    setTimeout(()=>{celebrate();toast('Week '+p.week+'! 🎉');},250);
+  }else if(pt!==undefined && p.tri>pt){
+    setTimeout(()=>{celebrate();toast('Hello, trimester '+p.tri+'! 🎉');},250);
+  }
+  D.lastWeek=p.week; D.lastTri=p.tri; persist();
+}
+
+/* ---------------- init ---------------- */
+function init(){
+  if(!D.due){D.due='2027-01-07';persist();}
+  renderHome(); renderKicks(); heroInit(); heroStart(); initParallax();
+  window.addEventListener('resize',heroResize);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){ heroStop(); stopHeartbeat(); }
+    else if(document.getElementById('v-home').classList.contains('active')) heroStart();
+  });
+  maybeWelcome();
+}
+init();
+</script>
+</body>
+</html>
